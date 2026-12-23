@@ -288,6 +288,43 @@
     .stats-message { min-height: 20px; margin: 17px 0 0; color: var(--muted); font-size: .83rem; }
     .stats-footnote { margin: 7px 0 0; color: #8290a2; font-size: .76rem; }
 
+    .dashboard-main { max-width: 1200px; min-height: 70vh; padding: 56px 24px 80px; margin: 0 auto; }
+    .dashboard-welcome { padding: 38px 42px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border-radius: 22px; color: #fff; background: linear-gradient(120deg, #13294d, #315cce); box-shadow: var(--shadow); }
+    .dashboard-welcome .stats-kicker { color: #c4d2ff; }
+    .dashboard-welcome h1 { max-width: 700px; color: #fff; font-size: clamp(2rem, 3.5vw, 2.8rem); }
+    .dashboard-welcome p:not(.stats-kicker) { max-width: 680px; margin: 12px 0 0; color: #dce5ff; }
+    .dashboard-license { min-width: 240px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.22); border-radius: 15px; background: rgba(255,255,255,.1); }
+    .dashboard-license span { display: block; color: #dce5ff; font-size: .78rem; }
+    .dashboard-license strong { margin-top: 5px; display: block; color: #fff; font-size: 1.1rem; overflow-wrap: anywhere; }
+    .dashboard-section { margin-top: 42px; }
+    .dashboard-section h2 { margin: 0; color: var(--navy); font-size: 1.65rem; letter-spacing: -.03em; }
+    .dashboard-section > p { margin: 5px 0 20px; color: var(--muted); }
+    .pg-info-grid { margin: 20px 0 0; padding: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .pg-info-item { min-width: 0; }
+    .pg-info-item dt { color: var(--muted); font-size: .78rem; }
+    .pg-info-item dd { margin: 5px 0 0; color: var(--navy); font-size: .95rem; font-weight: 650; overflow-wrap: anywhere; }
+    .room-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .room-card { padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .room-card h3 { margin: 0; color: var(--navy); font-size: 1.08rem; }
+    .room-card-details { margin: 17px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .room-card-details dt { color: var(--muted); font-size: .75rem; }
+    .room-card-details dd { margin: 4px 0 0; color: var(--navy); font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
+    .room-list-message { margin: 0 0 16px; color: var(--muted); }
+    .room-list-message.error { color: #9c2f2f; }
+    .room-form { margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .room-form h3 { margin: 0 0 18px; color: var(--navy); font-size: 1.1rem; }
+    .room-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .dashboard-card { min-height: 185px; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .dashboard-card-icon { width: 43px; height: 43px; margin-bottom: 15px; display: grid; place-items: center; border-radius: 13px; color: var(--blue); background: var(--blue-pale); }
+    .dashboard-card-icon svg { width: 22px; height: 22px; }
+    .dashboard-card h3 { margin: 0 0 5px; color: var(--navy); font-size: 1.05rem; }
+    .dashboard-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .coming-soon { margin-top: auto; padding-top: 14px; color: #697991; font-size: .76rem; font-weight: 700; }
+    .dashboard-notice { margin-top: 24px; padding: 15px 18px; border: 1px solid #dfe7fb; border-radius: 12px; color: #53647b; background: #f0f4ff; font-size: .85rem; }
+    .license-chip { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: #f8fafc; font-size: .78rem; }
+    .license-chip strong { color: var(--navy); }
+
     footer { color: #dce6ef; background: var(--navy-deep); }
     .footer-inner { max-width: 1200px; padding: 25px 24px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: .81rem; }
     .footer-inner p { margin: 0; }
@@ -321,6 +358,8 @@
     .form-submit { width: 100%; margin-top: 4px; }
     .form-disclaimer { margin: 12px 0 0; color: var(--muted); font-size: .78rem; }
     .form-message { margin: 13px 0 0; padding: 10px 12px; border-radius: 6px; color: #20583e; background: #eaf5ee; font-size: .86rem; }
+    .form-message.error { color: #9c2f2f; background: #fff0ef; }
+    .form-submit:disabled { cursor: wait; opacity: .7; }
     [hidden] { display: none !important; }
 
     @media (max-width: 760px) {
@@ -330,6 +369,11 @@
       .service-card { min-height: 0; }
       .stats-section { padding: 27px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-main { padding-top: 42px; }
+      .dashboard-welcome { align-items: stretch; flex-direction: column; padding: 30px; }
+      .dashboard-license { min-width: 0; }
+      .pg-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .room-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .header-inner { align-items: flex-start; }
       .brand-subtitle { max-width: 210px; }
       .header-actions { flex-direction: column; align-items: stretch; }
@@ -345,9 +389,17 @@
       .brand-mark { width: 40px; height: 40px; }
       .brand-name { font-size: .9rem; }
       .brand-subtitle { font-size: .68rem; }
-      .header-actions .button-outline { display: none; }
+      #public-header-actions .button-outline { display: none; }
       .hero { padding: 42px 18px 62px; }
       .content { padding: 42px 16px 58px; }
+      .dashboard-main { padding: 36px 16px 58px; }
+      .dashboard-welcome { padding: 25px 22px; border-radius: 18px; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .pg-info-grid { grid-template-columns: 1fr; padding: 20px; }
+      .room-list, .room-form-grid { grid-template-columns: 1fr; }
+      .room-card-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .room-form { padding: 20px; }
+      .dashboard-section { margin-top: 32px; }
       .stats-section { margin-top: 38px; padding: 22px 18px; border-radius: 18px; }
       .stats-header { align-items: flex-start; flex-direction: column; gap: 13px; }
       .stats-header h2 { font-size: 1.55rem; }
@@ -362,14 +414,19 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   </style>
 </head>
 <body>
   <div class="utility-bar">
     <span>Public services &middot; Paying Guest accommodation</span>
-    <nav class="utility-links" aria-label="Utility navigation">
+    <nav class="utility-links" id="utility-links" aria-label="Utility navigation">
       <a href="#services">Services</a>
       <a href="#data-at-a-glance">Data at a glance</a>
     </nav>
@@ -390,14 +447,18 @@
           <span class="brand-subtitle">A digital public service prototype</span>
         </span>
       </a>
-      <div class="header-actions">
+      <div class="header-actions" id="public-header-actions">
         <button class="button button-outline" type="button" data-open="officer">Officer login</button>
         <button class="button" type="button" data-open="pg-login">PG login</button>
+      </div>
+      <div class="header-actions" id="dashboard-header-actions" hidden>
+        <span class="license-chip">License <strong id="header-license"></strong></span>
+        <button class="button button-outline" type="button" id="logout-button">Log out</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="home-main">
     <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="hero">
         <div>
@@ -505,6 +566,104 @@
     </div>
   </main>
 
+  <main id="pg-dashboard" class="dashboard-main" hidden>
+    <section class="dashboard-welcome" aria-labelledby="dashboard-title">
+      <div>
+        <p class="stats-kicker">PG owner workspace</p>
+        <h1 id="dashboard-title">Welcome to your PG portal</h1>
+        <p>Your license has been verified. This workspace is ready for your PG services.</p>
+      </div>
+      <div class="dashboard-license">
+        <span>Signed in with license number</span>
+        <strong id="dashboard-license-number"></strong>
+      </div>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="pg-info-title">
+      <h2 id="pg-info-title">PG information</h2>
+      <p>Registration, location, and safety details for your property.</p>
+      <dl class="pg-info-grid">
+        <div class="pg-info-item"><dt>PG ID</dt><dd data-pg-info="pgid"></dd></div>
+        <div class="pg-info-item"><dt>Address</dt><dd data-pg-info="address"></dd></div>
+        <div class="pg-info-item"><dt>Pincode</dt><dd data-pg-info="pincode"></dd></div>
+        <div class="pg-info-item"><dt>State</dt><dd data-pg-info="state"></dd></div>
+        <div class="pg-info-item"><dt>License number</dt><dd data-pg-info="license_number"></dd></div>
+        <div class="pg-info-item"><dt>Fire NOC number</dt><dd data-pg-info="fire_noc_number"></dd></div>
+        <div class="pg-info-item"><dt>Structural audit number</dt><dd data-pg-info="structural_audit_number"></dd></div>
+        <div class="pg-info-item"><dt>CCTV cameras</dt><dd data-pg-info="number_of_cctv"></dd></div>
+        <div class="pg-info-item"><dt>Exits</dt><dd data-pg-info="number_of_exits"></dd></div>
+        <div class="pg-info-item"><dt>Construction date</dt><dd data-pg-info="construction_date"></dd></div>
+        <div class="pg-info-item"><dt>Floors</dt><dd data-pg-info="number_of_floors"></dd></div>
+      </dl>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="rooms-title">
+      <h2 id="rooms-title">Rooms</h2>
+      <p>Room capacity, current occupancy, and facilities.</p>
+      <p id="room-list-message" class="room-list-message" role="status" aria-live="polite" hidden></p>
+      <div id="room-list" class="room-list"></div>
+      <form id="room-create-form" class="room-form">
+        <h3>Add a room</h3>
+        <div class="room-form-grid">
+          <div class="field">
+            <label for="room-number">Room number</label>
+            <input id="room-number" name="room_number" type="number" min="1" step="1" required>
+          </div>
+          <div class="field">
+            <label for="room-capacity">Capacity</label>
+            <input id="room-capacity" name="capacity" type="number" min="1" step="1" required>
+          </div>
+          <div class="field">
+            <label for="room-bathrooms">Bathrooms</label>
+            <input id="room-bathrooms" name="bathrooms" type="number" min="0" step="1" required>
+          </div>
+          <div class="field">
+            <label for="room-floor">Floor number</label>
+            <input id="room-floor" name="floor_number" type="number" min="0" step="1" required>
+          </div>
+          <div class="field">
+            <label for="room-area">Carpet area (sq ft)</label>
+            <input id="room-area" name="carpet_area" type="number" min="1" step="1" required>
+          </div>
+          <div class="field">
+            <label for="room-rent">Base rent</label>
+            <input id="room-rent" name="base_rent" type="number" min="0" step="1" required>
+          </div>
+        </div>
+        <button class="button form-submit" type="submit">Add room</button>
+        <p id="room-form-message" class="form-message" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="workspace-title">
+      <h2 id="workspace-title">Your workspace</h2>
+      <p>PG management tools will become available as their services are connected.</p>
+      <div class="dashboard-grid">
+        <article class="dashboard-card">
+          <span class="dashboard-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20m6-8a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-7.5a4 4 0 0 1 0 7.5m1 3h1.5a3.5 3.5 0 0 1 3.5 3.5V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3>Residents</h3>
+          <p>View student occupancy and resident information.</p>
+          <span class="coming-soon">Resident services coming soon</span>
+        </article>
+        <article class="dashboard-card">
+          <span class="dashboard-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 20h16M6 20V9l6-5 6 5v11M9 12h.01M15 12h.01M9 16h.01M15 16h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3>Staff</h3>
+          <p>Manage staff details and property assignments.</p>
+          <span class="coming-soon">Staff services coming soon</span>
+        </article>
+      </div>
+      <p class="dashboard-notice">Preview only: this dashboard has no server-side session protection, and the PG information endpoint can be queried independently.</p>
+    </section>
+  </main>
+
   <footer>
     <div class="footer-inner">
       <p>PG Accommodation Portal</p>
@@ -533,7 +692,7 @@
           <input id="login-password" name="password" type="password" autocomplete="current-password" required>
         </div>
         <button class="button form-submit" type="submit">Sign in</button>
-        <p class="form-disclaimer">Sign-in is a visual preview only. No credentials are transmitted or stored.</p>
+        <p class="form-disclaimer" id="login-disclaimer">Credentials are sent to the PG login API for verification and are not saved by this page.</p>
         <p class="form-message" role="status" hidden></p>
       </form>
 
@@ -575,6 +734,15 @@
     const loginIdentifierLabel = document.querySelector('label[for="login-identifier"]');
     const loginIdentifierInput = document.querySelector("#login-identifier");
     const applicationForm = document.querySelector("#application-form");
+    const loginDisclaimer = document.querySelector("#login-disclaimer");
+    const loginButton = loginForm.querySelector(".form-submit");
+    const roomCreateForm = document.querySelector("#room-create-form");
+    const roomCreateButton = roomCreateForm.querySelector(".form-submit");
+    const homeMain = document.querySelector("#home-main");
+    const pgDashboard = document.querySelector("#pg-dashboard");
+    const publicHeaderActions = document.querySelector("#public-header-actions");
+    const dashboardHeaderActions = document.querySelector("#dashboard-header-actions");
+    const utilityLinks = document.querySelector("#utility-links");
     const statsMessage = document.querySelector("#stats-message");
     const statsFields = {
       pgs: document.querySelector("#stat-pgs"),
@@ -582,10 +750,13 @@
       pg_staff: document.querySelector("#stat-pg-staff"),
       guardians: document.querySelector("#stat-guardians"),
     };
+    let activeLoginService = "pg-login";
+    let currentPgId = null;
 
     function openService(service) {
       const isApplication = service === "application";
       const isOfficer = service === "officer";
+      activeLoginService = service;
       loginForm.hidden = isApplication;
       applicationForm.hidden = !isApplication;
       dialogTitle.textContent = isApplication
@@ -603,11 +774,150 @@
       loginIdentifierInput.placeholder = isOfficer
         ? "Enter your registered email or mobile number"
         : "Enter your PG license number";
-      loginForm.querySelector(".form-message").hidden = true;
+      loginDisclaimer.textContent = isOfficer
+        ? "Government officer authentication is not connected yet."
+        : "Credentials are sent to the PG login API for verification and are not saved by this page.";
+      const loginMessage = loginForm.querySelector(".form-message");
+      loginMessage.hidden = true;
+      loginMessage.classList.remove("error");
       applicationForm.querySelector(".form-message").hidden = true;
       loginForm.reset();
       applicationForm.reset();
       dialog.showModal();
+    }
+
+    function animatePageIn(page, cardSelector) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      page.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 320, easing: "ease-out" }
+      );
+
+      page.querySelectorAll(cardSelector).forEach((card, index) => {
+        card.animate(
+          [
+            { opacity: 0, transform: "translateY(9px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 360, delay: index * 45, easing: "ease-out" }
+        );
+      });
+    }
+
+    async function loadRoomStatus(pgid) {
+      const roomList = document.querySelector("#room-list");
+      const message = document.querySelector("#room-list-message");
+      roomList.replaceChildren();
+      message.textContent = "Loading rooms...";
+      message.classList.remove("error");
+      message.hidden = false;
+
+      try {
+        const response = await fetch(
+          `/api/v1/pg/getroomstatus?pgid=${encodeURIComponent(pgid)}`
+        );
+        const rooms = await response.json();
+        if (!response.ok || !Array.isArray(rooms)) {
+          throw new Error("The room status request failed.");
+        }
+
+        if (rooms.length === 0) {
+          message.textContent = "No rooms have been added to this PG yet.";
+          return;
+        }
+
+        rooms.forEach((room) => {
+          const card = document.createElement("article");
+          card.className = "room-card";
+
+          const title = document.createElement("h3");
+          title.textContent = `Room ${room.room_number}`;
+          card.append(title);
+
+          const details = document.createElement("dl");
+          details.className = "room-card-details";
+          [
+            ["Occupancy", `${room.occupancy} / ${room.capacity}`],
+            ["Bathrooms", room.bathrooms],
+            ["Floor", room.floor_number],
+            ["Carpet area", `${room.carpet_area} sq ft`],
+            ["Base rent", room.base_rent],
+          ].forEach(([label, value]) => {
+            const item = document.createElement("div");
+            const term = document.createElement("dt");
+            term.textContent = label;
+            const description = document.createElement("dd");
+            description.textContent = value;
+            item.append(term, description);
+            details.append(item);
+          });
+          card.append(details);
+          roomList.append(card);
+        });
+        message.hidden = true;
+      } catch (error) {
+        console.error("Could not load PG room status.", error);
+        message.textContent = "Room status is unavailable right now. Please try again.";
+        message.classList.add("error");
+      }
+    }
+
+    function showPgDashboard(licenseNumber, pgInfo) {
+      currentPgId = pgInfo.pgid;
+      const displayedInfo = {
+        pgid: pgInfo.pgid,
+        address: `${pgInfo.address_first_line}, ${pgInfo.address_second_line}`,
+        pincode: pgInfo.pincode,
+        state: pgInfo.state,
+        license_number: pgInfo.license_number,
+        fire_noc_number: pgInfo.fire_noc_number,
+        structural_audit_number: pgInfo.structural_audit_number,
+        number_of_cctv: pgInfo.number_of_cctv,
+        number_of_exits: pgInfo.number_of_exits,
+        construction_date: pgInfo.construction_date,
+        number_of_floors: pgInfo.number_of_floors,
+      };
+      Object.entries(displayedInfo).forEach(([key, value]) => {
+        document.querySelector(`[data-pg-info="${key}"]`).textContent = value;
+      });
+      homeMain.hidden = true;
+      pgDashboard.hidden = false;
+      publicHeaderActions.hidden = true;
+      dashboardHeaderActions.hidden = false;
+      utilityLinks.hidden = true;
+      document.querySelector("#header-license").textContent = licenseNumber;
+      document.querySelector("#dashboard-license-number").textContent = licenseNumber;
+      dialog.close();
+      window.scrollTo(0, 0);
+      animatePageIn(pgDashboard, ".dashboard-card");
+      loadRoomStatus(currentPgId);
+    }
+
+    function showHomePage() {
+      currentPgId = null;
+      pgDashboard.hidden = true;
+      homeMain.hidden = false;
+      publicHeaderActions.hidden = false;
+      dashboardHeaderActions.hidden = true;
+      utilityLinks.hidden = false;
+      document.querySelector("#header-license").textContent = "";
+      document.querySelector("#dashboard-license-number").textContent = "";
+      document.querySelectorAll("[data-pg-info]").forEach((field) => {
+        field.textContent = "";
+      });
+      document.querySelector("#room-list").replaceChildren();
+      document.querySelector("#room-list-message").hidden = true;
+      roomCreateForm.reset();
+      const roomMessage = document.querySelector("#room-form-message");
+      roomMessage.textContent = "";
+      roomMessage.hidden = true;
+      loginForm.reset();
+      window.scrollTo(0, 0);
+      animatePageIn(homeMain, ".service-card");
     }
 
     document.querySelectorAll("[data-open]").forEach((button) => {
@@ -645,11 +955,136 @@
       }
     }
 
-    loginForm.addEventListener("submit", (event) => {
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const message = loginForm.querySelector(".form-message");
-      message.textContent = "Sign-in is not connected yet. No credentials were sent or saved.";
-      message.hidden = false;
+      message.hidden = true;
+      message.classList.remove("error");
+
+      if (activeLoginService === "officer") {
+        message.textContent = "Government officer login is not connected yet.";
+        message.classList.add("error");
+        message.hidden = false;
+        return;
+      }
+
+      const licenseNumber = loginIdentifierInput.value.trim();
+      const password = document.querySelector("#login-password").value;
+      loginButton.disabled = true;
+      loginButton.textContent = "Signing in...";
+
+      try {
+        const response = await fetch("/api/v1/pg/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            license_number: licenseNumber,
+            password,
+          }),
+        });
+        const result = await response.json();
+
+        if (response.status === 401) {
+          message.textContent = "Invalid license number or password.";
+          message.classList.add("error");
+          message.hidden = false;
+          return;
+        }
+        if (!response.ok) {
+          message.textContent = "Login service is temporarily unavailable.";
+          message.classList.add("error");
+          message.hidden = false;
+          return;
+        }
+        if (result.authenticated !== true) {
+          message.textContent = "The login service could not verify these credentials.";
+          message.classList.add("error");
+          message.hidden = false;
+          return;
+        }
+
+        const infoResponse = await fetch(
+          `/api/v1/pg/getpginfo?${new URLSearchParams({ license_number: licenseNumber })}`
+        );
+        if (!infoResponse.ok) {
+          message.textContent = "Your login was verified, but your PG information could not be loaded.";
+          message.classList.add("error");
+          message.hidden = false;
+          return;
+        }
+        const pgInfo = await infoResponse.json();
+
+        loginForm.reset();
+        showPgDashboard(licenseNumber, pgInfo);
+      } catch (error) {
+        console.error("PG login or profile request failed.", error);
+        message.textContent = "Could not reach the login service. Please try again.";
+        message.classList.add("error");
+        message.hidden = false;
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign in";
+      }
+    });
+
+    roomCreateForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.querySelector("#room-form-message");
+      message.hidden = true;
+      message.classList.remove("error");
+
+      if (currentPgId === null) {
+        message.textContent = "Sign in to a PG before adding a room.";
+        message.classList.add("error");
+        message.hidden = false;
+        return;
+      }
+
+      const pgid = currentPgId;
+      const values = Object.fromEntries(new FormData(roomCreateForm).entries());
+      const payload = Object.fromEntries(
+        Object.entries(values).map(([key, value]) => [key, Number(value)])
+      );
+      payload.pgid = pgid;
+      roomCreateButton.disabled = true;
+      roomCreateButton.textContent = "Adding room...";
+
+      try {
+        const response = await fetch("/api/v1/pg/room/new", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(
+            typeof result.detail === "string"
+              ? result.detail
+              : "The room could not be added."
+          );
+        }
+
+        roomCreateForm.reset();
+        message.textContent = "Room added successfully.";
+        message.hidden = false;
+        if (currentPgId === pgid) {
+          await loadRoomStatus(pgid);
+        }
+      } catch (error) {
+        console.error("Could not add PG room.", error);
+        message.textContent = error instanceof Error
+          ? error.message
+          : "The room could not be added. Please try again.";
+        message.classList.add("error");
+        message.hidden = false;
+      } finally {
+        roomCreateButton.disabled = false;
+        roomCreateButton.textContent = "Add room";
+      }
+    });
+
+    document.querySelector("#logout-button").addEventListener("click", () => {
+      showHomePage();
     });
 
     applicationForm.addEventListener("submit", (event) => {

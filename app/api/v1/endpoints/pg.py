@@ -33,6 +33,10 @@ class PGResponse(PGCreate):
     model_config = ConfigDict(from_attributes=True)
 
 
+class PGInfoResponse(PGCreate):
+    state: str
+
+
 class PGLoginRequest(BaseModel):
     license_number: str
     password: SecretStr
@@ -56,6 +60,10 @@ class RoomResponse(RoomCreate):
     model_config = ConfigDict(from_attributes=True)
 
 
+class RoomStatusResponse(RoomResponse):
+    occupancy: int
+
+
 @router.post("/new", response_model=PGResponse, status_code=status.HTTP_201_CREATED)
 def new_pg(payload: PGCreate, db: Session = Depends(get_db)):
     pg_row = PG(**payload.model_dump())
@@ -70,6 +78,47 @@ def new_pg(payload: PGCreate, db: Session = Depends(get_db)):
             detail=str(exc.orig) if exc.orig else "Database error",
         )
     return pg_row
+
+
+@router.get("/getpginfo", response_model=PGInfoResponse)
+def get_pg_info(license_number: str, db: Session = Depends(get_db)):
+    try:
+        pg_info = db.execute(
+            text(
+                """
+                SELECT
+                    pg.pgid,
+                    pg.address_first_line,
+                    pg.address_second_line,
+                    pg.pincode,
+                    pincode_location.state,
+                    pg.license_number,
+                    pg.fire_noc_number,
+                    pg.structural_audit_number,
+                    pg.number_of_cctv,
+                    pg.number_of_exits,
+                    pg.number_of_floors,
+                    pg.construction_date
+                FROM pg
+                JOIN pincode_location ON pincode_location.pincode = pg.pincode
+                WHERE pg.license_number = :license_number
+                """
+            ),
+            {"license_number": license_number.strip()},
+        ).mappings().one_or_none()
+    except SQLAlchemyError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="PG information is temporarily unavailable.",
+        ) from exc
+
+    if pg_info is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="PG not found.",
+        )
+
+    return PGInfoResponse(**pg_info)
 
 
 @router.post("/login", response_model=PGLoginResponse)
@@ -98,6 +147,42 @@ def login_pg(payload: PGLoginRequest, db: Session = Depends(get_db)):
         )
 
     return PGLoginResponse(authenticated=True)
+
+
+@router.get("/getroomstatus", response_model=list[RoomStatusResponse])
+def get_room_status(pgid: int, db: Session = Depends(get_db)):
+    try:
+        rooms = db.execute(
+            text(
+                """
+                SELECT
+                    room.pgid,
+                    room.room_number,
+                    room.bathrooms,
+                    room.capacity,
+                    room.floor_number,
+                    room.carpet_area,
+                    room.base_rent,
+                    (
+                        SELECT COUNT(*)
+                        FROM student
+                        WHERE student.pgid = room.pgid
+                          AND student.room_number = room.room_number
+                    ) AS occupancy
+                FROM room
+                WHERE room.pgid = :pgid
+                ORDER BY room.room_number
+                """
+            ),
+            {"pgid": pgid},
+        ).mappings().all()
+    except SQLAlchemyError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Room status is temporarily unavailable.",
+        ) from exc
+
+    return [RoomStatusResponse(**room) for room in rooms]
 
 
 @router.post("/room/new", response_model=RoomResponse, status_code=status.HTTP_201_CREATED)
