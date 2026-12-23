@@ -1,0 +1,5 @@
+fastapi[standard]
+pymysql
+uvicorn
+sqlalchemy
+psycopg[binary]
